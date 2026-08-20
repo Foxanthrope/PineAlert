@@ -1,0 +1,42 @@
+﻿{
+  "manifest_version": 2,
+  "name": "PineAlert",
+  "version": "1.1",
+  "description": "Notifications en temps réel pour WiFi Pineapple Mark 7 / Real-time notifications for WiFi Pineapple Mark 7",
+  "icons": {
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": [
+    "storage",
+    "notifications",
+    "tabs"
+  ],
+  "optional_permissions": [
+    "https://*/*",
+    "http://*/*"
+  ],
+  "background": {
+    "scripts": ["browser-polyfill.js", "i18n.js", "background.js"],
+    "persistent": true
+  },
+  "browser_action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "48": "icons/icon48.png"
+    },
+    "default_title": "PineAlert"
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "pinealert@foxanthrope.dev",
+      "strict_min_version": "113.0",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
+    },
+    "gecko_android": {
+      "strict_min_version": "113.0"
+    }
+  }
+}
